@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de películas</title>
+  <script>
+    if (window.location.protocol === 'file:') {
+      window.location.replace('http://127.0.0.1:8000/');
+    }
+  </script>
+  <link rel="stylesheet" href="../static/styles.css">
+  <script src="../static/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">Cine<span>SPACE</span></a>
+      <p>Administra tu catálogo de películas</p>
+    </header>
+
+    <section class="panel connection-panel" aria-labelledby="connection-title">
+      <div>
+        <p class="eyebrow">Conexión</p>
+        <h1 id="connection-title">API conectada automáticamente</h1>
+      </div>
+      <p id="api-origin" class="api-origin">Usando el servidor de esta página</p>
+    </section>
+
+    <section id="login-panel" class="panel auth-panel" aria-labelledby="login-title">
+      <div>
+        <p class="eyebrow">Acceso seguro</p>
+        <h2 id="login-title">Inicia sesión</h2>
+        <p class="muted">Usa las credenciales configuradas para tu API.</p>
+      </div>
+      <form id="login-form" class="login-form" method="post">
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Iniciar sesión</button>
+      </form>
+    </section>
+
+    <section id="catalog-panel" class="catalog" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Tu biblioteca</p>
+          <h2>Películas</h2>
+        </div>
+        <button id="logout-button" class="button-secondary" type="button">Cerrar sesión</button>
+      </div>
+
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="section-heading form-heading">
+          <div>
+            <p class="eyebrow">Catálogo</p>
+            <h3 id="form-title">Añadir película</h3>
+          </div>
+        </div>
+        <form id="movie-form" class="movie-form">
+          <label for="title">Título</label>
+          <input id="title" name="titulo" minlength="3" maxlength="60" required>
+          <label for="description">Descripción</label>
+          <textarea id="description" name="descripcion" minlength="15" maxlength="100" rows="2" required></textarea>
+          <label for="year">Año</label>
+          <input id="year" name="year" type="number" value="2023" required>
+          <label for="rating">Puntuación</label>
+          <input id="rating" name="rating" type="number" min="1" max="10" step="0.1" required>
+          <label for="category">Categoría</label>
+          <input id="category" name="categoria" minlength="3" maxlength="30" required>
+          <div class="form-actions">
+            <button id="save-button" type="submit">Guardar película</button>
+            <button id="cancel-edit" class="button-secondary" type="button" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel table-panel" aria-labelledby="list-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Registros</p>
+            <h3 id="list-title">Películas guardadas</h3>
+          </div>
+          <button id="refresh-button" class="button-secondary" type="button">Actualizar</button>
+        </div>
+        <p id="empty-state" class="muted">Todavía no hay películas en el catálogo.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Año</th>
+                <th>Categoría</th>
+                <th>Rating</th>
+                <th><span class="sr-only">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody id="movie-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
